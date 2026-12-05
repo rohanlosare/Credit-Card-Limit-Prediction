@@ -1,5 +1,5 @@
 streamlit
-tensorflow
-keras
 numpy
 pandas
+keras==3.13.2
+tensorflow-cpu
