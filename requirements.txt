@@ -1,4 +1,5 @@
-flask
-gunicorn
+streamlit
+tensorflow
+keras
 numpy
-tensorflow-cpu
+pandas
