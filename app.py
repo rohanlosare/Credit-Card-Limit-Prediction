@@ -104,9 +104,9 @@ for k, v in DEFAULTS.items():
         st.session_state[k] = v
 
 
-def get_annn_path() -> Path | None:
+def get_model_path() -> Path | None:
     app_dir = Path(__file__).resolve().parent
-    for candidate in (app_dir / "ANNN.pkl", Path.cwd() / "ANNN.pkl"):
+    for candidate in (app_dir / "Credit_Card.pkl", Path.cwd() / "Credit_Card.pkl"):
         resolved = candidate.resolve()
         if resolved.is_file():
             return resolved
@@ -114,10 +114,10 @@ def get_annn_path() -> Path | None:
 
 
 @st.cache_resource(show_spinner=False)
-def load_annn_model(model_path_str: str):
+def load_credit_model(model_path_str: str):
     target = Path(model_path_str).resolve()
     if not target.is_file():
-        raise FileNotFoundError(f"ANNN.pkl not found at: {target}")
+        raise FileNotFoundError(f"Credit_Card.pkl not found at: {target}")
     _ = keras.config.backend()
     with open(target, "rb") as f:
         return pickle.load(f)
@@ -169,27 +169,27 @@ if st.session_state.get("_trigger_csv_apply"):
 st.markdown(
     '<div class="hero-box">'
     "<h1>💳 Credit Balance Predictor</h1>"
-    "<p>Enter customer details to estimate credit card balance using ANNN.pkl.</p>"
+    "<p>Enter customer details to estimate credit card balance using Credit_Card.pkl.</p>"
     "</div>",
     unsafe_allow_html=True,
 )
 
-model_path = get_annn_path()
+model_path = get_model_path()
 model = None
 load_err = None
 
 if model_path is not None:
-    with st.spinner("Loading ANNN.pkl..."):
+    with st.spinner("Loading Credit_Card.pkl..."):
         try:
-            model = load_annn_model(str(model_path))
-            st.success("Model online: ANNN.pkl")
+            model = load_credit_model(str(model_path))
+            st.success("Model online: Credit_Card.pkl")
         except Exception as exc:
             load_err = str(exc)
 else:
-    st.warning("ANNN.pkl was not found in the app directory.")
+    st.warning("Credit_Card.pkl was not found in the app directory.")
 
 if load_err:
-    st.error(f"Error loading ANNN.pkl: {load_err}")
+    st.error(f"Error loading Credit_Card.pkl: {load_err}")
 if warn_msg:
     st.warning(warn_msg)
 if status_msg:
@@ -282,7 +282,7 @@ with left_col:
             st.session_state.last_inputs = row_vals
             st.rerun()
         else:
-            st.error("ANNN.pkl is not loaded.")
+            st.error("Credit_Card.pkl is not loaded.")
 
 with right_col:
     with st.container(border=True):
